@@ -19,7 +19,9 @@ router = Router()
 
 @router.message(Command("poll"))
 async def send_attendance_poll(message: Message, bot: Bot) -> None:
-    if message.from_user.id not in OWNERS_ID:
+    print(message.from_user.id)
+    print(OWNERS_ID)
+    if str(message.from_user.id) not in OWNERS_ID:
         await message.reply("У вас нет доступа к этой команде.")
         return
 
@@ -27,8 +29,9 @@ async def send_attendance_poll(message: Message, bot: Bot) -> None:
 
     await bot.send_poll(
         chat_id=message.chat.id,
+        description=current_date,
         question=(
-            f"{current_date} в каком формате "
+            f"В каком формате "
             "будете присутствовать на занятии?"
         ),
         options=[
