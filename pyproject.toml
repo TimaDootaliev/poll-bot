@@ -1,0 +1,10 @@
+[project]
+name = "poll-bot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "aiogram>=3.30.0",
+    "dotenv>=0.9.9",
+]
